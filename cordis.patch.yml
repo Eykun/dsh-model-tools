@@ -1,0 +1,10 @@
+# Inserts the model-tools panel. The Host row owns the four operations and
+# reads provider configuration through the config editor; it stores no
+# credentials itself â€?probes go through the running llm service.
+- insert:
+    - id: model-tools-v2
+      name: '@local/model-tools-v2'
+      config:
+        enabled: true
+        backupDir: ''
+        probeTimeoutMs: 25000
