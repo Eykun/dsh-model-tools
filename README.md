@@ -98,10 +98,40 @@
 
 ## 安装
 
-本插件是 DSH 的 **bundle**（`dsh.bundle.patch` + `dsh.client`）。
+本插件是 DSH 的 **bundle**（`dsh.bundle.patch` 加 `dsh.client`），装完刷新页面即可，不用重启。
 
-- 通过插件商店 / 插件管理安装对应包后重启或刷新页面即可。
-- 本地开发：把本目录加入 profile 的 bundles 列表（`dsh.profile.bundles`），启动 DSH 后侧栏会多出「模型配置工具」。
+### 方式一：插件商店（收录后）
+
+插件市场里搜「模型配置工具」，点安装即可。上架 PR 已提交，等维护者审核合并。
+
+### 方式二：仓库直装（现在就能用）
+
+需要本机有 DSH 命令行（`dsh` 在 PATH 里）。
+
+```bash
+dsh plugin --profile web add github:Eykun/dsh-model-tools
+```
+
+`--profile` 后面换成你实际用的 profile 名（`web`、`desktop` 等）。`add` 后面是 pnpm 接受的包规格，`github:Eykun/dsh-model-tools` 会从 GitHub 仓库取源码。
+
+装完刷新页面，侧栏就会出现「模型配置工具」入口。
+
+### 方式三：本地目录（开发用）
+
+1. 克隆仓库：`git clone https://github.com/Eykun/dsh-model-tools`
+2. 安装本地链接：
+
+```bash
+dsh plugin --profile web add link:./dsh-model-tools
+```
+
+（把 `./dsh-model-tools` 换成克隆后的实际路径。）
+
+3. 刷新页面，侧栏会多出入口。
+
+### 方式四：没有 DSH 命令行
+
+在 DSH 里打开 **插件** 页面，用「添加插件」指向本地目录；或把 `dsh-model-tools` 目录加入 profile 的 `dsh.profile.bundles`，然后重启 DSH。
 
 ## 已知限制
 
