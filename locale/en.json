@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model configuration tools",
+    "description": "A sidebar entry “模型配置工具” opens one panel with four one-click actions on your configured model providers: ① probe every configured model and report usable / dead / unknown with a reason and a live progress bar, ② delete only the models proven dead (auth, quota, rate-limit and timeout failures are never removed), ③ export a JSON snapshot of the provider block through a save dialog, ④ restore any snapshot through an open-file dialog. Every write is validated by DSH's config editor before it reaches the profile."
+  }
+}
